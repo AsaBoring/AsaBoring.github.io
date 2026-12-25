@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 矢量图符的唯一标识：SYMBOL_KEY 的组成、带电状态与配置校验
 date: 2026-03-01 10:00:00.000000000 +08:00
 author:     "Asa"

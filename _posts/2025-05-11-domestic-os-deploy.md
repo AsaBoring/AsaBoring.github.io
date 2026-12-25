@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 麒麟与统信 UOS 下的 C++ 服务编译部署，以及一次内存泄漏排查
 date: 2025-05-11 10:00:00.000000000 +08:00
 author:     "Asa"

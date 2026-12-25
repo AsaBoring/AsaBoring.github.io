@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 管廊、工井与顶管段的矢量化：当设备不再是一条线
 date: 2026-04-19 10:00:00.000000000 +08:00
 author:     "Asa"

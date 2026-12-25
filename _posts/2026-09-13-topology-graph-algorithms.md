@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 电网拓扑计算的图模型：带电着色、电源归属与增量更新
 date: 2026-09-13 10:00:00.000000000 +08:00
 author:     "Asa"

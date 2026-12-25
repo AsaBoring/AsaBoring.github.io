@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 主流的几种地理坐标系详解
 date: 2024-08-21 14:30:00.000000000 +08:00
 author:     "GeoExpert"

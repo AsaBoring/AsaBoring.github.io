@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 深入 MVT：varint、zigzag 与矢量瓦片的二进制编码
 date: 2025-11-23 10:00:00.000000000 +08:00
 author:     "Asa"

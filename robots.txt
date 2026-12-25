@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /offline.html
+
+Sitemap: https://asaboring.github.io/sitemap.xml

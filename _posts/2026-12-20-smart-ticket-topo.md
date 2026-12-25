@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 智能成票与停电模拟：用拓扑换时间，把 200ms 降下来
 date: 2026-12-20 10:00:00.000000000 +08:00
 author:     "Asa"

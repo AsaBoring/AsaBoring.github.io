@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 电网矢量切片的几何问题排查：错位、飞线、断线与边界容差
 date: 2026-01-11 10:00:00.000000000 +08:00
 author:     "Asa"

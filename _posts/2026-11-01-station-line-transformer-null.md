@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 站线变户拓扑计算结果缺失的排查：从 SQL 写死到模型同步
 date: 2026-11-01 10:00:00.000000000 +08:00
 author:     "Asa"

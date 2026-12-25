@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: SM4 分组密码的原理与实现：轮函数、S 盒与工作模式
 date: 2025-06-29 10:00:00.000000000 +08:00
 author:     "Asa"

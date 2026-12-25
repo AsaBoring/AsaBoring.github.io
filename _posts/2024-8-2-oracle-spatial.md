@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: Oracle Spatial(空间运算)
 date: 2024-08-2 16:54:24.000000000 +09:00
 author:     "Asa"

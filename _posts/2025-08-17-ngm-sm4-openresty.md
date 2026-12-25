@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: OpenResty 接入国密 SM4：矢量切片链路的加解密改造
 date: 2025-08-17 10:00:00.000000000 +08:00
 author:     "Asa"

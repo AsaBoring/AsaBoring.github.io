@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 从本地坐标到瓦片坐标：Web 墨卡托换算与精度控制
 date: 2025-10-05 10:00:00.000000000 +08:00
 author:     "Asa"

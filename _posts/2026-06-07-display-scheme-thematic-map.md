@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 矢量图的显示方案：分级渲染、符号尺寸与专题图
 date: 2026-06-07 10:00:00.000000000 +08:00
 author:     "Asa"

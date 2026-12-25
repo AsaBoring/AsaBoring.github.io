@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: post
 title: 电网图形服务的空间索引与设备检索：点选、定位与最近邻
 date: 2026-07-26 10:00:00.000000000 +08:00
 author:     "Asa"

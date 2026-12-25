@@ -4,7 +4,7 @@ SEOTitle: 白帝的博客 | Asa Blog
 email: Hou.AsaGlory@gmail.com
 description: "关于程序与设计、黑客与画家 | 白帝，Web & Mobile Lover，Software Engineer，UX Designer | 这里是 @Asa侯晓瑶 的个人博客，共勉。"
 keyword: "白帝, 侯晓瑶, Asa, C++, Qt, Windows, Linux, 博客, 个人网站, 互联网"
-url: "https://asaboring.github.io/"              # your host, for absolute URL
+url: "https://asaboring.github.io"               # your host, for absolute URL（末尾不要带斜杠）
 baseurl: ""                             # for example, '/blog' if your blog hosted on 'host/blog'
 
 # Publish posts or collection documents with a future date.
@@ -24,7 +24,7 @@ facebook_username:  asa.hou.96
 highlighter: rouge
 permalink: pretty
 paginate: 10
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md","README.zh.md"]
+exclude: ["less","node_modules","Gruntfile.js","package.json","package-lock.json","Rakefile","Gemfile","Gemfile.lock","README.md","README.zh.md","_doc","vendor"]
 anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
 # If you have timezone issue (e.g. #68) in China, uncomment to use this:
 #timezone: CN  
@@ -35,7 +35,7 @@ anchorjs: true                          # if you want to customize anchor. check
 # from PR#40, to support local preview for Jekyll 3.0
 # make sure you have this gem installed
 # `$ gem install jekyll-paginate`
-plugins: [jekyll-paginate]
+plugins: [jekyll-paginate, jekyll-sitemap]
 
 
 
