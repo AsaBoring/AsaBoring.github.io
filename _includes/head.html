@@ -8,10 +8,14 @@
         逐页 meta description：优先 front matter 的 description；
         文章则取首段摘要（page.excerpt）；都没有时退回站点描述。
     {%- endcomment -%}
-    {%- assign meta_desc = page.description | default: page.excerpt | strip_html | strip_newlines | truncate: 140 | default: site.description -%}
+    {%- assign meta_desc = page.description -%}
+    {%- if meta_desc == nil or meta_desc == "" -%}
+    {%- assign meta_desc = page.content | strip_html | strip_newlines | truncate: 120 -%}
+    {%- endif -%}
+    {%- assign meta_desc = meta_desc | default: site.description -%}
     {%- if page.collection == 'posts' -%}{%- assign is_post = true -%}{%- else -%}{%- assign is_post = false -%}{%- endif -%}
-    {%- assign og_img_path = page.header-img | default: site.sidebar-avatar | remove_first: '/' -%}
-    {%- assign og_img_abs = site.url | append: '/' | append: og_img_path -%}
+    {%- assign og_img_path = page.header-img | default: site.sidebar-avatar | prepend: '/' | replace_first: '//', '/' -%}
+    {%- assign og_img_abs = site.url | append: og_img_path -%}
     {%- assign feed_abs = '/feed.xml' | absolute_url -%}
 
     <!-- Open Graph -->
