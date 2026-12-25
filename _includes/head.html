@@ -10,9 +10,15 @@
     {%- endcomment -%}
     {%- assign meta_desc = page.description -%}
     {%- if meta_desc == nil or meta_desc == "" -%}
-    {%- assign meta_desc = page.content | strip_html | strip_newlines | truncate: 120 -%}
+    {%- assign ex = page.excerpt | strip_html | strip_newlines | strip -%}
+    {%- if ex.size > 25 -%}
+    {%- assign meta_desc = ex | truncate: 120 -%}
+    {%- else -%}
+    {%- assign meta_desc = page.content | split: '<pre' | first | strip_html | strip_newlines | strip | truncate: 120 -%}
     {%- endif -%}
-    {%- assign meta_desc = meta_desc | default: site.description -%}
+    {%- endif -%}
+    {%- assign meta_desc = meta_desc | strip -%}
+    {%- if meta_desc == "" or meta_desc.size < 12 -%}{%- assign meta_desc = site.description -%}{%- endif -%}
     {%- if page.collection == 'posts' -%}{%- assign is_post = true -%}{%- else -%}{%- assign is_post = false -%}{%- endif -%}
     {%- assign og_img_path = page.header-img | default: site.sidebar-avatar | prepend: '/' | replace_first: '//', '/' -%}
     {%- assign og_img_abs = site.url | append: og_img_path -%}
