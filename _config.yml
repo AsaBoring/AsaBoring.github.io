@@ -55,8 +55,21 @@ kramdown:
 
 
 
-# Disqus settings
-disqus_username: AsaGlory
+# 评论：Giscus（基于 GitHub Discussions）
+# 若需切回 Disqus：取消下面一行注释，并删除下方 giscus 配置段
+# disqus_username: AsaGlory
+giscus:
+  repo: "AsaBoring/AsaBoring.github.io"
+  repo_id: "MDEwOlJlcG9zaXRvcnkzODQzNzU2NTE="
+  category: "Announcements"
+  category_id: "DIC_kwDOFukbY84DOisL"
+  mapping: "pathname"
+  strict: "0"
+  reactions_enabled: "1"
+  emit_metadata: "0"
+  input_position: "bottom"
+  theme: "light"
+  lang: "zh-CN"
 
 # Netease settings
 netease_comment: false
