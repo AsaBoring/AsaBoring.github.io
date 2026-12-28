@@ -1,7 +1,37 @@
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<!-- first shot -->
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6487568398225121" data-ad-slot="4814308751"
-     data-ad-format="auto" data-full-width-responsive="true"></ins>
+<!-- Google AdSense（侧栏广告位）：进入视口时才加载脚本，避免全站/首屏为广告付出 200KB+ 脚本成本 -->
+<div class="sidebar-ad" aria-label="广告">
+  <ins class="adsbygoogle" style="display:block"
+       data-ad-client="ca-pub-6487568398225121"
+       data-ad-slot="4814308751"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</div>
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+(function () {
+  var host = document.querySelector('.sidebar-ad');
+  if (!host) return;
+  var loaded = false;
+  function loadAds() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6487568398225121';
+    s.onload = function () {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+    };
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { io.disconnect(); loadAds(); }
+      });
+    }, { rootMargin: '200px 0px' });
+    io.observe(host);
+  } else {
+    window.addEventListener('load', loadAds);
+  }
+})();
 </script>

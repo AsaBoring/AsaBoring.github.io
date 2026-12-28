@@ -1,0 +1,6 @@
+/* Inline SVG icon helpers (replaces Font Awesome 4.6.3 CDN) */
+.svg-icon{display:inline-block;width:1em;height:1em;vertical-align:-0.125em;fill:currentColor;overflow:visible}
+.sns-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#404040;color:#fff;text-decoration:none;transition:background-color .2s ease}
+.sns-link:hover,.sns-link:focus{background:#0085a1;color:#fff;text-decoration:none}
+.sns-link .svg-icon{width:20px;height:20px;fill:#fff}
+.sns-link .sns-text{font-size:19px;font-weight:700;line-height:1;font-style:normal;color:#fff}

@@ -1,80 +1,60 @@
 {% comment %}
-    @param {Boolean} center 
+    社交链接：使用内联 SVG 雪碧图（_includes/svg-sprite.html），不再依赖 Font Awesome CDN。
+    @param {Boolean} center
 {% endcomment %}
 
 {% if include.center %}
-<ul class="list-inline text-center">
+<ul class="list-inline text-center sns-list">
 {% else %}
-<ul class="list-inline">
+<ul class="list-inline sns-list">
 {% endif %}
 
   {% if site.RSS %}
   <li>
-    <a href="{{ "/feed.xml" | prepend: site.baseurl }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-rss fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="{{ "/feed.xml" | prepend: site.baseurl }}" aria-label="RSS" title="RSS">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-rss"></use></svg>
     </a>
   </li>
   {% endif %}
   {% if site.twitter_username %}
   <li>
-    <a href="https://twitter.com/{{ site.twitter_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-twitter fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="https://twitter.com/{{ site.twitter_username }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-x"></use></svg>
     </a>
   </li>
   {% endif %}
   {% if site.zhihu_username %}
   <li>
-    <a target="_blank" href="https://www.zhihu.com/people/{{ site.zhihu_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa  fa-stack-1x fa-inverse">知</i>
-      </span>
+    <a class="sns-link" href="https://www.zhihu.com/people/{{ site.zhihu_username }}" target="_blank" rel="noopener noreferrer" aria-label="知乎" title="知乎">
+      <span class="sns-text">知</span>
     </a>
   </li>
   {% endif %}
   {% if site.weibo_username %}
   <li>
-    <a target="_blank" href="http://weibo.com/{{ site.weibo_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-weibo fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="https://weibo.com/{{ site.weibo_username }}" target="_blank" rel="noopener noreferrer" aria-label="微博" title="微博">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-weibo"></use></svg>
     </a>
   </li>
   {% endif %}
   {% if site.facebook_username %}
   <li>
-    <a target="_blank" href="https://www.facebook.com/{{ site.facebook_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="https://www.facebook.com/{{ site.facebook_username }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-facebook"></use></svg>
     </a>
   </li>
   {% endif %}
   {% if site.github_username %}
   <li>
-    <a target="_blank" href="https://github.com/{{ site.github_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-github fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-github"></use></svg>
     </a>
   </li>
   {% endif %}
   {% if site.linkedin_username %}
   <li>
-    <a target="_blank" href="https://www.linkedin.com/in/{{ site.linkedin_username }}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-circle fa-stack-2x"></i>
-        <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
-      </span>
+    <a class="sns-link" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+      <svg class="svg-icon" aria-hidden="true"><use href="#i-linkedin"></use></svg>
     </a>
   </li>
   {% endif %}
