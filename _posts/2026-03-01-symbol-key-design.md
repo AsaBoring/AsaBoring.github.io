@@ -28,7 +28,7 @@ tags:
 
 最终确定的组合是五段：
 
-```
+```text
 SYMBOL_KEY = { psr_id, part, psr_type, 电压, 带电状态 }
 ```
 
@@ -58,7 +58,7 @@ MVT 的 `Feature` 自带一个 `uint64 id` 字段，规范里留给要素的唯�
 
 所以我们把五段字段按位打包成一个 64 位整数，作为 MVT 的 feature id：
 
-```
+```text
 | 带电状态 1 bit | 电压 8 bit | part 8 bit | psr_type 12 bit | psr_id 35 bit |
 ```
 

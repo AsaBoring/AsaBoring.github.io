@@ -28,7 +28,7 @@ http://download.qt.io/archive/qt/
 1.新建一个Qt的项目
 2.Pro文件中需添加`OpenCv`库的`头文件路径`以及`lib路径`[^note1]
 
-```
+```makefile
 INCLUDEPATH += C:\Users\houxia2x\Desktop\Asa\opencv\opencv\asa_build\install\include\opencv2\
                C:\Users\houxia2x\Desktop\Asa\opencv\opencv\asa_build\install\include
 
@@ -37,15 +37,15 @@ LIBS += -LC:\Users\houxia2x\Desktop\Asa\opencv\opencv\asa_build\install\x64\ming
 ```
 
 3.头文件需包含OpenCv的统筹文件"opencv2/opencv.hpp"
-```
+```cpp
 #include "opencv2/opencv.hpp"
 ```
 4.加载命名空间
-```
+```cpp
 using namespace cv;
 ```
 5.加载图片
-```
+```cpp
 Mat srcImage = imread(path);
 if(srcImage.empty())
 {
@@ -54,12 +54,12 @@ if(srcImage.empty())
 }
 ```
 6.对图片进行高斯模糊处理(图像平滑处理)
-```
+```cpp
 Mat dealImage = srcImage.clone();
 GaussianBlur(srcImage,dealImage,Size(3,3),0);
 ```
 7.边缘检查
-```
+```cpp
     Mat h_filler,v_filler,abs_h_filler,abs_v_filler;
     Sobel(dealImage,h_filler,CV_16S,1,0,3,1,0,BORDER_DEFAULT);      //横向检查
     convertScaleAbs(h_filler,abs_h_filler);
@@ -68,19 +68,19 @@ GaussianBlur(srcImage,dealImage,Size(3,3),0);
     addWeighted(abs_h_filler,0.5,abs_v_filler,0.5,0,dealImage);     //合并检查结果
 ```
 8.图像二值化处理
-```
+```cpp
     cvtColor(dealImage,dealImage,COLOR_BGR2GRAY);           //转为灰度图像
     threshold(dealImage,dealImage,95,255,THRESH_BINARY);    //二值化
 ```
 9.图像补全处理
-```
+```cpp
     Mat element = getStructuringElement(MORPH_RECT,Size(25,25));    //核阵列
     vector<vector<Point>> vec_count;
     morphologyEx(dealImage,dealImage,MORPH_CLOSE,element);          //闭运算（膨胀--腐蚀）
     morphologyEx(dealImage,dealImage,MORPH_OPEN,element);           //开运算（腐蚀--膨胀）
 ```
 10.获取车牌区域(截取车牌范围的算法可自行判断设计)
-```
+```cpp
     vector<vector<Point>> vec_area;
     findContours(dealImage,vec_area,RETR_EXTERNAL,CHAIN_APPROX_NONE);
     vector<Point> max_point_area;

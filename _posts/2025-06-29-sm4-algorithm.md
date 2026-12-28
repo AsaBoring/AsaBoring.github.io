@@ -58,7 +58,7 @@ static inline uint32_t L(uint32_t B) {
 
 合起来 `T(·) = L(τ(·))`。注意密钥扩展里用的是另一套移位：
 
-```
+```text
 L'(B) = B ^ Rotl(B, 13) ^ Rotl(B, 23)
 ```
 
@@ -93,14 +93,14 @@ static const uint8_t SBOX[256] = {
 
 128 位主密钥同样按大端拆成 4 个字 `MK0..MK3`，先做一次白化：
 
-```
+```text
 K_i = MK_i ^ FK_i,  i = 0..3
 FK = { 0xA3B1BAC6, 0x56AA3350, 0x677D9197, 0xB27022DC }
 ```
 
 然后 32 轮递推生成轮密钥：
 
-```
+```text
 K_{i+4} = K_i ^ L'( τ( K_{i+1} ^ K_{i+2} ^ K_{i+3} ^ CK_i ) )
 rk_i    = K_{i+4},  i = 0..31
 ```
@@ -124,7 +124,7 @@ static inline uint32_t CK(int i) {
 
 把明文写成 `X0..X3`，32 轮：
 
-```
+```text
 X_{i+4} = X_i ^ L( τ( X_{i+1} ^ X_{i+2} ^ X_{i+3} ^ rk_i ) ),  i = 0..31
 ```
 

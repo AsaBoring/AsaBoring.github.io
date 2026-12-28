@@ -14,7 +14,7 @@ tags:
 
 #### 三种写法如下：
 * 返回值为整型带参的main函数
-```
+```cpp
 int main( int argc, char** argv )
 { 
      //函数体内使用或不使用argc和argv都可
@@ -24,7 +24,7 @@ int main( int argc, char** argv )
 ```
 
  * 返回值为整型不带参的main函数
-```
+```cpp
 char    *ptr;
 int main( int argc, char** argv )
 { 
@@ -36,7 +36,7 @@ int main( int argc, char** argv )
 ```
 
 * 返回值为void且不带参的main函数
-```
+```cpp
 void main()
 { 
      ……

@@ -118,7 +118,7 @@ RecomputeEnergized(g, closed, sources, sourceOf, energized);
 
 如果后续需要把单开关操作的代价再压低，可以利用 BFS 树的局部性：**断开的边若是 BFS 树上的树边，受影响的最多是这棵子树**。
 
-```
+```text
 断开 (u, v) 且 v 是 u 的 BFS 子节点
   → 候选受影响集合 = subtree(v)
   → 在子树上重做一次"能否连回带电区"的判定：

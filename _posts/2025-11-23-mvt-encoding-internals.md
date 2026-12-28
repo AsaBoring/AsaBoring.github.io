@@ -32,7 +32,7 @@ Protobuf 编码里每个字段都是"标签（tag）+ 值"。标签是一个 var
 
 varint 是 7 位一组、低位在前、最高位作续位：
 
-```
+```text
 300  →  0xAC 0x02      // 1010 1100 低 7 位 0101100 | 续位1，再 0000010
 4096 →  0x80 0x20
 ```
@@ -60,7 +60,7 @@ static inline void PutVarint(std::string& out, uint64_t v) {
 
 `Feature.geometry` 是一个 `uint32` 序列，严格交替使用：
 
-```
+```text
 [命令整数] [可选参数...]  [命令整数] [可选参数...] ...
 ```
 
@@ -119,7 +119,7 @@ double SignedArea2(const std::vector<Pt>& ring) {
 
 Feature 的属性不是自描述的，而是**两张表的下标对**：
 
-```
+```text
 Layer.keys    = ["voltage", "state", "symbol_key"]
 Layer.values  = [Value(10), Value(1), Value("1031:000:0403:10:1")]
 Feature.tags  = [0, 0,  1, 1,  2, 2]      // key_idx, val_idx, key_idx, val_idx ...

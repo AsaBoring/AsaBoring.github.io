@@ -2,7 +2,7 @@
 title: Asa's Blog
 SEOTitle: 白帝的博客 | Asa Blog
 email: Hou.AsaGlory@gmail.com
-description: "关于程序与设计、黑客与画家 | 白帝，Web & Mobile Lover，Software Engineer，UX Designer | 这里是 @Asa侯晓瑶 的个人博客，共勉。"
+description: "侯晓瑶（白帝）的个人博客：C++、GIS 与电网图形、算法与工程实践。"
 keyword: "白帝, 侯晓瑶, Asa, C++, Qt, Windows, Linux, 博客, 个人网站, 互联网"
 url: "https://asaboring.github.io"               # your host, for absolute URL（末尾不要带斜杠）
 baseurl: ""                             # for example, '/blog' if your blog hosted on 'host/blog'

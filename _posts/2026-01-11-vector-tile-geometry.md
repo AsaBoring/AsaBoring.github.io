@@ -60,7 +60,7 @@ int ly = (int)llround(ny * world * extent - (double)ty * extent);
 
 我们最终把整条链路收敛成**唯一一条路径**：
 
-```
+```text
 本地坐标（以某原点为基准的平面坐标）
         │  to_mercator：本地 → 经纬度 → 墨卡托
 经纬度 ─┼─→ 墨卡托 → 全局像素 → 瓦片内整数坐标

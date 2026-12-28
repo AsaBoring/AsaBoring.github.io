@@ -9,7 +9,7 @@ tags:
 ---
 
 ### 话不多说，代码如下：
-```
+```cpp
 int main(){
     Mat srcImage,grayImage;
 
@@ -55,7 +55,7 @@ int main(){
 * `dstImage`的大小以及通道类型需与原图一致
 * `HoughCircles`为全文最关键的函数，其作用在于获取图片中所有圆形的`圆心坐标`以及`半径`，调用此函数需细调其参数以确定所要获取的圆形的类型，它的内部参数含义如下：
 
-```
+```cpp
 void HoughCircles(InputArray image,OutputArray circles, 
                   int method, double dp, double minDist, 
                   double param1=100,double param2=100, 

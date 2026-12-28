@@ -45,7 +45,7 @@ tags:
 ## Linux
 ### 工具需要
 #### shell脚本收集执行文件相关库文件：
-```
+```bash
 #!/bin/bash
 /*asa server为目标执行文件*/
 LibDir=$PWD"/lib"

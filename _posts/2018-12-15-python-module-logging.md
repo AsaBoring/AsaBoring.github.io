@@ -13,7 +13,7 @@ tags:
 logging模块是python本身自带的一个提供日志输出记录的模块，使用简单方便，相比之下，C/C++针对log操作的需要开发者自己设计新建/打开文件，写入日志，日志分级等等操作，python在log处理方面确实避免了我们再造轮子的辛苦
 ### 日志分级
 logging模块中的日志级别从低到高分为一下五个级别：
-```
+```text
 debug 调试信息
 info 常规信息
 warning 警告信息
@@ -23,11 +23,11 @@ critical 严重错误信息
 
 ### logging模块使用
 #### 导入模块
-```
+```python
 import logging
 ```
 #### 新建Logger类
-```
+```python
 class Logger:
     def __init__(self,name = "Asa"):
         print("init class ball by %s"%name)
@@ -63,7 +63,7 @@ class Logger:
         self.logger.critical(message)
 ```
 #### 调用
-```
+```python
 def main():
     a = Logger()
     a.debug("this is debug") //debug 信息输出
@@ -86,7 +86,7 @@ def main():
 #### handle使用
 * `console_handle`的产生来自与`logging.StreamHandler()`，`file_handle`的产生来自于`logging.FileHandler()`
 * `logging.FileHandler()`的参数应该传入log文件的路径，如果文件不存在则添加新建字段
-```
+```python
 Eg:
 console_handle = logging.StreamHandler()
 file_handle = logging.FileHandler(self.log_file,'w')
@@ -96,7 +96,7 @@ file_handle = logging.FileHandler(self.log_file,'w')
 * logging的日志分级在文章开头就已经说明，接下来重点讲的是`console_handle`与`file_handle`以及`logger`分别设置log的输出等级以及互相之间的影响
 * logging只能输出高于设置级别的信息
 * `console_handle`与`file_handle`可以各自设置各自的log输出级别，但是如果他们的级别低于logger的设置级别，那么低于logger设置级别的信息不会被输出
-```
+```python
 Eg:
 console_handle.setLevel(logging.INFO)
 file_handle.setLevel(logging.INFO)
@@ -106,7 +106,7 @@ self.logger.setLevel(logging.DEBUG)
 #### 输出信息格式设置
 * `console_handle`与`file_handle`可以设置各自的输出信息格式，两者之间并无联系
 * 输出信息格式的可用全部字段如下
-```
+```text
 %(name)s：Logger的名字，并非用户名，详细查看
 %(levelno)s：数字形式的日志级别
 %(levelname)s：文本形式的日志级别
@@ -123,7 +123,7 @@ self.logger.setLevel(logging.DEBUG)
 %(process)d：进程ID。可能没有
 %(message)s：用户输出的消息
 ```
-```
+```python
 Eg:
 console_format = logging.Formatter(" %(module)s")
 console_handle.setFormatter(console_format)
@@ -133,7 +133,7 @@ file_handle.setFormatter(file_format)
 
 #### logger
 * logger是logging产生的log输出端口，其本身使用时需将句柄添加进去，在通过logger输出信息时log便会通过logger将信息输出到其所包含的所有句柄中
-```
+```python
 Eg:
 self.logger = logging.getLogger(self.log_file)
 self.logger.addHandler(console_handle)

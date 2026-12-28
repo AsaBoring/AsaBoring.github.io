@@ -1,57 +1,56 @@
 /* ===========================================================
  * sw-registration.js
  * ===========================================================
- * Copyright 2016 @huxpro
- * Licensed under Apache 2.0
- * Register service worker.
+ * 注册 Service Worker（离线缓存 + 版本更新提示）
  * ========================================================== */
 
-// SW Version Upgrade Ref: <https://youtu.be/Gb9uI67tqV0>
+var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
 
-function handleRegistration(registration){
-  console.log('Service Worker Registered. ', registration)
-  /**
-   * ServiceWorkerRegistration.onupdatefound
-   * The service worker registration's installing worker changes.
-   */
-  registration.onupdatefound = (e) => {
-    const installingWorker = registration.installing;
-    installingWorker.onstatechange = (e) => {
+function handleRegistration(registration) {
+  registration.onupdatefound = function () {
+    var installingWorker = registration.installing;
+    if (!installingWorker) return;
+    installingWorker.onstatechange = function () {
       if (installingWorker.state !== 'installed') return;
       if (navigator.serviceWorker.controller) {
-        console.log('SW is updated');
+        console.log('SW: updated');
       } else {
-        console.log('A Visit without previous SW');
+        console.log('SW: installed (first visit)');
         createSnackbar({
-          message: 'App ready for offline use.',
-          duration: 3000
-        })
+          message: '页面已缓存，可离线浏览',
+          duration: 2500
+        });
       }
     };
-  }
+  };
 }
 
-if(navigator.serviceWorker){
-  // For security reasons, a service worker can only control the pages
-  // that are in the same directory level or below it. That's why we put sw.js at ROOT level.
+if (navigator.serviceWorker) {
   navigator.serviceWorker
     .register('/sw.js')
-    .then((registration) => handleRegistration(registration))
-    .catch((error) => {console.log('ServiceWorker registration failed: ', error)})
+    .then(function (registration) { handleRegistration(registration); })
+    .catch(function (error) { console.log('ServiceWorker registration failed: ', error); });
 
-  // register message receiver
-  // https://dbwriteups.wordpress.com/2015/11/16/service-workers-part-3-communication-between-sw-and-pages/
-  navigator.serviceWorker.onmessage = (e) => {
-    const data = e.data;
-    console.log('SW: SW message:', data && data.command);
-    
-    if(data.command == "UPDATE_FOUND"){
-      console.log("UPDATE_FOUND_BY_SW", data);
+  /* 旧版 SW 被新版替换后提示刷新（首次安装不提示） */
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (!hadController) return;
+    hadController = false;
+    createSnackbar({
+      message: '站点已更新',
+      actionText: '刷新',
+      action: function () { location.reload(); }
+    });
+  });
+
+  /* 兼容旧消息：页面收到 SW 主动通知时同样提示 */
+  navigator.serviceWorker.onmessage = function (e) {
+    var data = e.data || {};
+    if (data.command === 'UPDATE_FOUND') {
       createSnackbar({
-        message: "Content updated.",
-        actionText:"refresh",
-        action: function(e){location.reload()}
-      })
+        message: '站点已更新',
+        actionText: '刷新',
+        action: function () { location.reload(); }
+      });
     }
-  }
+  };
 }

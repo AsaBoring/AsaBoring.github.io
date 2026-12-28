@@ -40,7 +40,7 @@ Windows 侧的问题集中在头文件与类型定义，这类问题在 MSVC 下
 
 UOS 上的典型报错是：
 
-```
+```text
 error while loading shared libraries: libxxx.so: cannot open shared object file
 ```
 
@@ -98,7 +98,7 @@ make -j && make install_sw
 
 **目录约定**。所有依赖、配置、模型都按安装目录放，不依赖系统全局安装：
 
-```
+```text
 /app/<product>/
 ├── bin/      可执行文件与启动脚本
 ├── lib/      自研动态库

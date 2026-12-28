@@ -9,7 +9,7 @@ tags:
 ---
 
 #### 递归实现
-```
+```cpp
 int View::binarySearchRecursively(int arr[] , int low , int high , int nKey)
 {
     if(low <= high)
@@ -31,7 +31,7 @@ int View::binarySearchRecursively(int arr[] , int low , int high , int nKey)
 ```
 
 #### 循环实现
-```
+```cpp
 int View::binarySearch(int arr[], int low, int high, int nKey)
 {
     /*临时标记值*/

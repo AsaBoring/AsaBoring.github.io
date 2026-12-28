@@ -56,7 +56,7 @@ tags:
 
 * `Pro`文件添加`OpenCV`库`lib`与`include`
 
-```
+```makefile
 INCLUDEPATH += /usr/local/OpenCV/Release/include/opencv4 \
                /usr/local/OpenCV/Release/include/opencv4/opencv2
 
@@ -66,7 +66,7 @@ LIBS += -L/usr/local/OpenCV/Release/lib \
 
 * main.cpp
 
-```
+```cpp
 #include <iostream>
 #include <QCoreApplication>
 #include <opencv2/opencv.hpp>
