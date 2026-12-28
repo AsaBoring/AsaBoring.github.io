@@ -19,7 +19,7 @@
 
 <!-- Runtime JS: vanilla app.js replaces jQuery 2.1.3 + Bootstrap JS + hux-blog.js + jquery plugins -->
 <script src="{{ '/js/app.js' | prepend: site.baseurl }}"></script>
-{% if page.title == 'Archive' %}
+{% if page.archive %}
 <script src="{{ '/js/archive.js' | prepend: site.baseurl }}"></script>
 {% endif %}
 

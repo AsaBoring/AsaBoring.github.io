@@ -18,9 +18,10 @@
     },
     "scripts": {
         "start": "bundle exec jekyll serve -w -l --host 0.0.0.0",
-        "dev": "grunt watch & npm run start",
-        "build:assets": "grunt",
+        "build:css": "grunt",
+        "watch:css": "grunt watch",
         "lint:content": "python .github/scripts/check_content.py",
         "push": "git push origin master"
-    }
+    },
+    "description": "Asa's Blog - personal technical blog (Jekyll / GitHub Pages)"
 }

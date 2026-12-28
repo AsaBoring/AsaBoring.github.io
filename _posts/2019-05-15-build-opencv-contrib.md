@@ -40,40 +40,40 @@ http://download.qt.io/archive/qt/
 * Note:Qt与cmkae的安装较为简单，点击安装包直接安装即可，需要注意的是Qt安装的时候选择Mingw编译套件
 
 * 安装完毕后将`CMake`以及`Mingw`的安装路径添加到系统路径中
-![sys path配置](/img/2019-05-15-build-opencv-contrib/sys_path.png)
+![sys path配置](/img/2019-05-15-build-opencv-contrib/sys_path.webp)
 
 * 将OpenCv源码以及OpenCv_Contrib源码解压至同一个文件夹，我这里用的都是当前最新的4.3版本
-![解压源码](/img/2019-05-15-build-opencv-contrib/decompress_code.png)
+![解压源码](/img/2019-05-15-build-opencv-contrib/decompress_code.webp)
 * 新建一个自己的build文件夹
-![新建build文件夹](/img/2019-05-15-build-opencv-contrib/new_folder_build.png)
+![新建build文件夹](/img/2019-05-15-build-opencv-contrib/new_folder_build.webp)
 * 启动CMake的GUI
-![启动cmake](/img/2019-05-15-build-opencv-contrib/startup_cmake.png)
+![启动cmake](/img/2019-05-15-build-opencv-contrib/startup_cmake.webp)
 * `Browse Source`选择`OpenCv4.3`
-![选择opencv4.3源文件](/img/2019-05-15-build-opencv-contrib/chose_opencv_file.png)
+![选择opencv4.3源文件](/img/2019-05-15-build-opencv-contrib/chose_opencv_file.webp)
 * `Browse Build`选择新建好的编译文件夹
-![选择编译文件夹](/img/2019-05-15-build-opencv-contrib/chose_build_file.png)
+![选择编译文件夹](/img/2019-05-15-build-opencv-contrib/chose_build_file.webp)
 * 点击`Configure`，选择`MinGW Makefiles`以及`Specify native compliers`，点击`Next`
-![配置MinGW编译](/img/2019-05-15-build-opencv-contrib/setup_mingw.png)
+![配置MinGW编译](/img/2019-05-15-build-opencv-contrib/setup_mingw.webp)
 * 选择`gcc`以及`g++`的编译器的位置，然后选择`Finish`即可
-![配置编译器](/img/2019-05-15-build-opencv-contrib/setup_complier.png)
+![配置编译器](/img/2019-05-15-build-opencv-contrib/setup_complier.webp)
 
 > * Note:前面我们以及安装过Qt，编译器在安装路径的...Tools\mingw730_64\bin下
 
 * 等待`Configure`完成
-![等待Configure完成](/img/2019-05-15-build-opencv-contrib/wait_config_done.png)
-![Configure完成](/img/2019-05-15-build-opencv-contrib/config_done.png)
+![等待Configure完成](/img/2019-05-15-build-opencv-contrib/wait_config_done.webp)
+![Configure完成](/img/2019-05-15-build-opencv-contrib/config_done.webp)
 * 在`Search`中搜索`OPENCV_ENABLE_ALLOCATOR_STATS`取消选中，搜索`BUILD_opencv_world`选中，重新`Configure`
-![OPENCV_ENABLE_ALLOCATOR_STATS取消选中](/img/2019-05-15-build-opencv-contrib/search_item.png)
-![BUILD_opencv_world选中](/img/2019-05-15-build-opencv-contrib/unchose_item.png)
-![再次configure](/img/2019-05-15-build-opencv-contrib/config_again.png)
+![OPENCV_ENABLE_ALLOCATOR_STATS取消选中](/img/2019-05-15-build-opencv-contrib/search_item.webp)
+![BUILD_opencv_world选中](/img/2019-05-15-build-opencv-contrib/unchose_item.webp)
+![再次configure](/img/2019-05-15-build-opencv-contrib/config_again.webp)
 * 点击`Generate`进行Makefile的生成
-![Generate](/img/2019-05-15-build-opencv-contrib/generate.png)
+![Generate](/img/2019-05-15-build-opencv-contrib/generate.webp)
 * 以管理员权限打开命令行并跳转到新建文件夹，执行命令`mingw32-make -j8`
-![跳转执行命令](/img/2019-05-15-build-opencv-contrib/execute_cmd.png)
-![开始编译](/img/2019-05-15-build-opencv-contrib/start_build.png)
+![跳转执行命令](/img/2019-05-15-build-opencv-contrib/execute_cmd.webp)
+![开始编译](/img/2019-05-15-build-opencv-contrib/start_build.webp)
 * 编译完毕，执行`mingw32-make install`
-![编译成功](/img/2019-05-15-build-opencv-contrib/build_success.png)
-![执行install](/img/2019-05-15-build-opencv-contrib/run_install.png)
+![编译成功](/img/2019-05-15-build-opencv-contrib/build_success.webp)
+![执行install](/img/2019-05-15-build-opencv-contrib/run_install.webp)
 * install完毕后即可在编译文件夹下的此路径`...\build_opencv\Asa_build\install\x64\mingw\bin`找到编译好的lib文件，include文件在编译文件夹下的`...\install`中，将`include`以及`lib`提出来便是编译好的完整的库文件以及包含文件了
 sn
 ---

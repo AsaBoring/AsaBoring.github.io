@@ -74,10 +74,10 @@ def main():
 ```
 #### 输出结果
 * console
-![](/img/2018-12-15-python-module-logging/1.png)
+![配图](/img/2018-12-15-python-module-logging/1.webp)
 
  * file
-![](/img/2018-12-15-python-module-logging/2.png)
+![配图](/img/2018-12-15-python-module-logging/2.webp)
 
 ### 知识点
 #### logger概述

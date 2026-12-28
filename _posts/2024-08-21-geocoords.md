@@ -2,7 +2,7 @@
 layout: post
 title: 主流的几种地理坐标系详解
 date: 2024-08-21 14:30:00.000000000 +08:00
-author:     "GeoExpert"
+author:     "Asa"
 header-img: "img/post-bg-alibaba.jpg"
 tags:
     - 地理信息

@@ -42,6 +42,10 @@
       wrap.appendChild(f);
       f.classList.add('embed-responsive-item');
     });
+    $$('.post-container img').forEach(function (img) {
+      if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+    });
   }
 
   /* ---------------------------------------------------------------
@@ -240,12 +244,29 @@
     });
   }
 
+  /* ---------------------------------------------------------------
+   * 6. Reading time estimate on post header (approx. 400 chars/min)
+   * --------------------------------------------------------------- */
+  function initReadingTime() {
+    var meta = $('.post-heading .meta');
+    var content = $('.post-container');
+    if (!meta || !content) return;
+    var clone = content.cloneNode(true);
+    $$('pre, code, script', clone).forEach(function (el) { el.parentNode.removeChild(el); });
+    var len = (clone.textContent || '').replace(/ /g, '').length;
+    var minutes = Math.max(1, Math.round(len / 400));
+    var span = document.createElement('span');
+    span.textContent = ' · 约 ' + minutes + ' 分钟读完';
+    meta.appendChild(span);
+  }
+
   function init() {
     enhanceContent();
     initNavScroll();
     initCatalog();
     initSearch();
     initAnchors();
+    initReadingTime();
   }
 
   onReady(init);

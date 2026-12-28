@@ -19,27 +19,27 @@ tags:
 ### 处理流程
 * 通过Qt Creator编译出执行文件
 * 在执行路径下找到编译出的执行文件
-![](/img/2019-01-15-qt-packge-app/1.png)
+![配图](/img/2019-01-15-qt-packge-app/1.webp)
 * 将执行文件拷贝到一个空文件夹中
-![](/img/2019-01-15-qt-packge-app/2.png)
+![配图](/img/2019-01-15-qt-packge-app/2.webp)
 * 通过Windows开始菜单找到Qt5.x.x for DeskTop(MinGw)并运行
-![](/img/2019-01-15-qt-packge-app/3.png)
-![](/img/2019-01-15-qt-packge-app/4.png)
+![配图](/img/2019-01-15-qt-packge-app/3.webp)
+![配图](/img/2019-01-15-qt-packge-app/4.webp)
 
 * 在Qt的命令行中跳转至之前exe拷贝到的文件夹路径
-![](/img/2019-01-15-qt-packge-app/5.png)
+![配图](/img/2019-01-15-qt-packge-app/5.webp)
 * 输入命令 ：`windeployqt 程序名`
     - 至此，经过`windeployqt`将执行文件所需的所有库文件都拷贝至执行文件路径，执行文件已经可以正常运行，接下来只要将库文件包括执行文件一起封装打包即可。
-![](/img/2019-01-15-qt-packge-app/6.png)
-![](/img/2019-01-15-qt-packge-app/7.png)
+![配图](/img/2019-01-15-qt-packge-app/6.webp)
+![配图](/img/2019-01-15-qt-packge-app/7.webp)
 * 运行`Enigma Virtual Box`并选择执行文件导入
-![](/img/2019-01-15-qt-packge-app/8.png)
+![配图](/img/2019-01-15-qt-packge-app/8.webp)
 * 将库文件添加到打包文件中
-![](/img/2019-01-15-qt-packge-app/9.png)
+![配图](/img/2019-01-15-qt-packge-app/9.webp)
 * 点击`Process`按钮
-![](/img/2019-01-15-qt-packge-app/10.png)
+![配图](/img/2019-01-15-qt-packge-app/10.webp)
 * `run`测试运行打包出来的执行文件，`close`关闭
-![](/img/2019-01-15-qt-packge-app/11.png)
+![配图](/img/2019-01-15-qt-packge-app/11.webp)
 * 至此，打包出的执行文件就是可以完全脱离环境依赖运行的程序，可以发给第三方人员使用
 
 ## Linux
