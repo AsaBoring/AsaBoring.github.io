@@ -11,3 +11,7 @@ node_modules
 .jekyll-cache
 */.DS_Store
 */*/.DS_Store
+
+# python
+__pycache__/
+*.pyc
