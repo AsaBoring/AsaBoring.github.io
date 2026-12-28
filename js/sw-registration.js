@@ -42,8 +42,8 @@ if(navigator.serviceWorker){
   // register message receiver
   // https://dbwriteups.wordpress.com/2015/11/16/service-workers-part-3-communication-between-sw-and-pages/
   navigator.serviceWorker.onmessage = (e) => {
-    console.log('SW: SW Broadcasting:', event);
-    const data = e.data
+    const data = e.data;
+    console.log('SW: SW message:', data && data.command);
     
     if(data.command == "UPDATE_FOUND"){
       console.log("UPDATE_FOUND_BY_SW", data);

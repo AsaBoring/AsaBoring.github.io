@@ -3,10 +3,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="{{ site.chrome-tab-theme-color }}">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 
     {%- comment -%}
-        逐页 meta description：优先 front matter 的 description；
-        文章则取首段摘要（page.excerpt）；都没有时退回站点描述。
+        逐页 meta description：front matter description → 去代码围栏的摘要（>25 字）
+        → 首个 <pre> 之前的正文 → 站点描述。
     {%- endcomment -%}
     {%- assign meta_desc = page.description -%}
     {%- if meta_desc == nil or meta_desc == "" -%}

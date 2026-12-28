@@ -1,9 +1,9 @@
 {
-    "name": "Asa-blog",
+    "name": "hux-blog",
     "title": "Asa Blog",
     "author": "Asa <Hou.AsaGlory@gmail.com>",
     "version": "1.8.2",
-    "homepage": "http://huxpro.github.io",
+    "homepage": "https://asaboring.github.io/",
     "repository": {
         "type": "git",
         "url": "https://github.com/AsaBoring/AsaBoring.github.io"
@@ -19,7 +19,8 @@
     "scripts": {
         "start": "bundle exec jekyll serve -w -l --host 0.0.0.0",
         "dev": "grunt watch & npm run start",
-        "boil": "git push boilerplate boilerplate:master",
-        "push": "git push origin master --tag"
+        "build:assets": "grunt",
+        "lint:content": "python .github/scripts/check_content.py",
+        "push": "git push origin master"
     }
 }
