@@ -10,7 +10,7 @@
     {%- endcomment -%}
     {%- assign meta_desc = page.description -%}
     {%- if meta_desc == nil or meta_desc == "" -%}
-    {%- assign ex = page.excerpt | strip_html | strip_newlines | strip -%}
+    {%- assign ex = page.excerpt | split: '```' | first | strip_html | strip_newlines | strip -%}
     {%- if ex.size > 25 -%}
     {%- assign meta_desc = ex | truncate: 120 -%}
     {%- else -%}
