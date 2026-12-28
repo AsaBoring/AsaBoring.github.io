@@ -260,6 +260,21 @@
     meta.appendChild(span);
   }
 
+  /* ---------------------------------------------------------------
+   * 7. Clear restored focus ring after back/forward navigation
+   *    Browsers restore focus to the clicked link on history back,
+   *    which leaves an outline box around the title/card.
+   * --------------------------------------------------------------- */
+  function initFocusCleanup() {
+    function blurRestored() {
+      var ae = document.activeElement;
+      if (!ae || ae === document.body) return;
+      if (/^(A|BUTTON)$/.test(ae.tagName)) ae.blur();
+    }
+    window.addEventListener('pageshow', blurRestored);
+    window.addEventListener('popstate', function () { setTimeout(blurRestored, 0); });
+  }
+
   function init() {
     enhanceContent();
     initNavScroll();
@@ -267,6 +282,7 @@
     initSearch();
     initAnchors();
     initReadingTime();
+    initFocusCleanup();
   }
 
   onReady(init);
