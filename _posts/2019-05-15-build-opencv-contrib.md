@@ -2,7 +2,8 @@
 layout: post
 title: windows10通过mingw(Qt5.14)+CMake编译opencv(4.3)+contrib(4.3),以及相关问题解决
 date: 2019-05-15 15:32:24.000000000 +09:00
-redirect_from:/n  - /2019/01/15/build-opencv-contrib/
+redirect_from:
+  - /2019/01/15/build-opencv-contrib/
 author:     "Asa"
 header-img: "img/post-bg-alibaba.jpg"
 tags:
